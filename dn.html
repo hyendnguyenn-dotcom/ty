@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học Hóa Online - Hỗ trợ học tập và thực hành Hóa học</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --dark-color: #2c3e50;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 2.2rem;
+            color: var(--secondary-color);
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: var(--secondary-color);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            border-radius: 4px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-login {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-signup {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-login:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-signup:hover {
+            background-color: #2980b9;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.8));
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .btn-hero {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border-radius: 4px;
+            text-decoration: none;
+            display: inline-block;
+            margin: 0 10px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-hero.secondary {
+            background-color: transparent;
+            border: 2px solid white;
+        }
+
+        .btn-hero:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+        }
+
+        .btn-hero.secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Features Section */
+        .section-title {
+            text-align: center;
+            margin: 50px 0 30px;
+            color: var(--primary-color);
+            font-size: 2.2rem;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .feature-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        /* Interactive Elements */
+        .interactive-section {
+            background-color: var(--light-color);
+            padding: 60px 0;
+            margin-bottom: 60px;
+        }
+
+        .interactive-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .interactive-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .interactive-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .interactive-demo {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .demo-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .periodic-table {
+            display: grid;
+            grid-template-columns: repeat(9, 1fr);
+            gap: 5px;
+            margin-bottom: 20px;
+        }
+
+        .element {
+            background-color: #f1f8ff;
+            border-radius: 4px;
+            padding: 8px 5px;
+            text-align: center;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid #ddd;
+        }
+
+        .element:hover {
+            transform: scale(1.05);
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .element-number {
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .element-symbol {
+            font-size: 1rem;
+            font-weight: bold;
+            margin: 3px 0;
+        }
+
+        .element-name {
+            font-size: 0.6rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .alkali-metal { background-color: #ff9999; }
+        .alkaline-earth { background-color: #ffde99; }
+        .transition-metal { background-color: #ffb399; }
+        .post-transition { background-color: #c0c0c0; }
+        .metalloid { background-color: #ccff99; }
+        .nonmetal { background-color: #99ff99; }
+        .halogen { background-color: #99ffff; }
+        .noble-gas { background-color: #ccccff; }
+        .lanthanide { background-color: #ffccff; }
+        .actinide { background-color: #ff99cc; }
+
+        .element-details {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 15px;
+        }
+
+        /* Levels Section */
+        .levels {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .level-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .level-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .level-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .level-content {
+            padding: 25px;
+        }
+
+        .level-content ul {
+            list-style-position: inside;
+            margin-bottom: 20px;
+        }
+
+        .level-content li {
+            margin-bottom: 8px;
+        }
+
+        .btn-level {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 10px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-level:hover {
+            background-color: #2980b9;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-column a:hover {
+            color: var(--secondary-color);
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .header-content {
+                flex-wrap: wrap;
+            }
+
+            nav {
+                order: 3;
+                width: 100%;
+                margin-top: 20px;
+                display: none;
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .auth-buttons {
+                margin-left: auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .btn-hero {
+                display: block;
+                margin: 10px auto;
+                width: 80%;
+                max-width: 300px;
+            }
+
+            .periodic-table {
+                grid-template-columns: repeat(8, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-atom"></i>
+                    <h1>Học<span>Hóa</span>.vn</h1>
+                </div>
+
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <nav id="mainNav">
+                    <ul>
+                        <li><a href="#" class="active">Trang chủ</a></li>
+                        <li><a href="#">Lý thuyết</a></li>
+                        <li><a href="#">Bài tập</a></li>
+                        <li><a href="#">Thí nghiệm</a></li>
+                        <li><a href="#">Công cụ</a></li>
+                        <li><a href="#">Diễn đàn</a></li>
+                    </ul>
+                </nav>
+
+                <div class="auth-buttons">
+                    <button class="btn btn-login" id="loginBtn">Đăng nhập</button>
+                    <button class="btn btn-signup" id="signupBtn">Đăng ký</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Học Hóa học một cách trực quan và hiệu quả</h2>
+            <p>Khám phá thế giới Hóa học qua lý thuyết chi tiết, bài tập tương tác, mô phỏng thí nghiệm và công cụ hỗ trợ học tập hiện đại. Phù hợp cho học sinh THCS, THPT và sinh viên đại học.</p>
+            <button class="btn-hero" id="startLearningBtn">Bắt đầu học ngay</button>
+            <button class="btn-hero secondary" id="virtualLabBtn">Khám phá thí nghiệm ảo</button>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="container">
+        <h2 class="section-title">Tính năng nổi bật</h2>
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <h3>Lý thuyết toàn diện</h3>
+                <p>Hệ thống lý thuyết Hóa học đầy đủ từ cơ bản đến nâng cao, được trình bày khoa học, dễ hiểu với hình ảnh minh họa trực quan.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-flask"></i>
+                </div>
+                <h3>Thí nghiệm ảo</h3>
+                <p>Mô phỏng thí nghiệm Hóa học chân thực, an toàn, cho phép bạn thao tác như trong phòng thí nghiệm thật.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-calculator"></i>
+                </div>
+                <h3>Công cụ hỗ trợ</h3>
+                <p>Bảng tuần hoàn tương tác, cân bằng phương trình, tính toán nồng độ dung dịch và nhiều công cụ hữu ích khác.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Demo Section -->
+    <section class="interactive-section">
+        <div class="container">
+            <h2 class="section-title">Khám phá bảng tuần hoàn tương tác</h2>
+            <div class="interactive-content">
+                <div class="interactive-text">
+                    <h3>Tìm hiểu về các nguyên tố hóa học</h3>
+                    <p>Bảng tuần hoàn tương tác cho phép bạn khám phá thông tin chi tiết về từng nguyên tố hóa học. Nhấp vào bất kỳ nguyên tố nào để xem thông tin chi tiết về tính chất, ứng dụng và lịch sử phát hiện.</p>
+                    <p>Mỗi nguyên tố được mã màu theo loại: kim loại kiềm, khí hiếm, halogen, v.v. giúp bạn dễ dàng phân biệt và ghi nhớ.</p>
+                    <p>Thử nhấp vào các nguyên tố như Hidro (H), Oxi (O), Sắt (Fe) hoặc Vàng (Au) để xem thông tin chi tiết!</p>
+                </div>
+
+                <div class="interactive-demo">
+                    <div class="demo-title">
+                        <i class="fas fa-table"></i>
+                        <h3>Bảng tuần hoàn các nguyên tố hóa học</h3>
+                    </div>
+
+                    <div class="periodic-table" id="periodicTable">
+                        <!-- Các nguyên tố sẽ được tạo bằng JavaScript -->
+                    </div>
+
+                    <div class="element-details" id="elementDetails">
+                        <h4 id="elementName">Chọn một nguyên tố để xem thông tin</h4>
+                        <p id="elementInfo">Nhấp vào bất kỳ nguyên tố nào trong bảng trên để xem thông tin chi tiết về nguyên tố đó.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Levels Section -->
+    <section class="container">
+        <h2 class="section-title">Chương trình học theo cấp độ</h2>
+        <div class="levels">
+            <div class="level-card">
+                <div class="level-header">
+                    <h3>THCS</h3>
+                    <p>Lớp 8 - 9</p>
+                </div>
+                <div class="level-content">
+                    <p>Hóa học cơ bản dành cho người mới bắt đầu:</p>
+                    <ul>
+                        <li>Chất, nguyên tử, phân tử</li>
+                        <li>Phản ứng hóa học</li>
+                        <li>Mol và tính toán hóa học</li>
+                        <li>Các loại hợp chất vô cơ</li>
+                    </ul>
+                    <a href="#" class="btn-level">Học ngay</a>
+                </div>
+            </div>
+
+            <div class="level-card">
+                <div class="level-header">
+                    <h3>THPT</h3>
+                    <p>Lớp 10 - 12</p>
+                </div>
+                <div class="level-content">
+                    <p>Hóa học nâng cao, ôn thi THPT Quốc gia:</p>
+                    <ul>
+                        <li>Cấu tạo nguyên tử</li>
+                        <li>Bảng tuần hoàn các nguyên tố</li>
+                        <li>Hóa học hữu cơ</li>
+                        <li>Hóa học vô cơ nâng cao</li>
+                    </ul>
+                    <a href="#" class="btn-level">Học ngay</a>
+                </div>
+            </div>
+
+            <div class="level-card">
+                <div class="level-header">
+                    <h3>Đại học</h3>
+                    <p>Sinh viên năm 1-4</p>
+                </div>
+                <div class="level-content">
+                    <p>Hóa học chuyên sâu cho sinh viên:</p>
+                    <ul>
+                        <li>Hóa lý và Hóa phân tích</li>
+                        <li>Hóa học vô cơ nâng cao</li>
+                        <li>Hóa học hữu cơ chuyên sâu</li>
+                        <li>Hóa học polymer và vật liệu</li>
+                    </ul>
+                    <a href="#" class="btn-level">Học ngay</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Học Hóa Online</h3>
+                    <p>Nền tảng học Hóa học trực tuyến hàng đầu Việt Nam, cung cấp kiến thức từ cơ bản đến nâng cao cho học sinh, sinh viên và người yêu thích Hóa học.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Liên kết nhanh</h3>
+                    <ul>
+                        <li><a href="#">Trang chủ</a></li>
+                        <li><a href="#">Lý thuyết Hóa học</a></li>
+                        <li><a href="#">Bài tập và đề kiểm tra</a></li>
+                        <li><a href="#">Thí nghiệm ảo</a></li>
+                        <li><a href="#">Công cụ hỗ trợ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Tài nguyên học tập</h3>
+                    <ul>
+                        <li><a href="#">Tài liệu THCS</a></li>
+                        <li><a href="#">Tài liệu THPT</a></li>
+                        <li><a href="#">Tài liệu Đại học</a></li>
+                        <li><a href="#">Đề thi và đáp án</a></li>
+                        <li><a href="#">Phần mềm Hóa học</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Liên hệ</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> contact@hochoa.vn</li>
+                        <li><i class="fas fa-phone"></i> 024 1234 5678</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Số 1 Đại Cồ Việt, Hà Nội</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2023 HọcHóa.vn - Hệ thống học Hóa học trực tuyến. Tất cả các quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle mobile menu
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const nav = document.getElementById('mainNav');
+            const icon = this.querySelector('i');
+
+            nav.classList.toggle('active');
+
+            if (nav.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Dữ liệu mẫu về một số nguyên tố
+        const elements = [
+            { number: 1, symbol: "H", name: "Hydrogen", category: "nonmetal", mass: "1.008" },
+            { number: 2, symbol: "He", name: "Helium", category: "noble-gas", mass: "4.0026" },
+            { number: 3, symbol: "Li", name: "Lithium", category: "alkali-metal", mass: "6.94" },
+            { number: 4, symbol: "Be", name: "Beryllium", category: "alkaline-earth", mass: "9.0122" },
+            { number: 5, symbol: "B", name: "Boron", category: "metalloid", mass: "10.81" },
+            { number: 6, symbol: "C", name: "Carbon", category: "nonmetal", mass: "12.011" },
+            { number: 7, symbol: "N", name: "Nitrogen", category: "nonmetal", mass: "14.007" },
+            { number: 8, symbol: "O", name: "Oxygen", category: "nonmetal", mass: "15.999" },
+            { number: 9, symbol: "F", name: "Fluorine", category: "halogen", mass: "18.998" },
+            { number: 11, symbol: "Na", name: "Sodium", category: "alkali-metal", mass: "22.990" },
+            { number: 12, symbol: "Mg", name: "Magnesium", category: "alkaline-earth", mass: "24.305" },
+            { number: 13, symbol: "Al", name: "Aluminum", category: "post-transition", mass: "26.982" },
+            { number: 14, symbol: "Si", name: "Silicon", category: "metalloid", mass: "28.085" },
+            { number: 16, symbol: "S", name: "Sulfur", category: "nonmetal", mass: "32.06" },
+            { number: 17, symbol: "Cl", name: "Chlorine", category: "halogen", mass: "35.45" },
+            { number: 18, symbol: "Ar", name: "Argon", category: "noble-gas", mass: "39.948" },
+            { number: 26, symbol: "Fe", name: "Iron", category: "transition-metal", mass: "55.845" },
+            { number: 29, symbol: "Cu", name: "Copper", category: "transition-metal", mass: "63.546" },
+            { number: 47, symbol: "Ag", name: "Silver", category: "transition-metal", mass: "107.87" },
+            { number: 50, symbol: "Sn", name: "Tin", category: "post-transition", mass: "118.71" },
+            { number: 79, symbol: "Au", name: "Gold", category: "transition-metal", mass: "196.97" },
+            { number: 80, symbol: "Hg", name: "Mercury", category: "transition-metal", mass: "200.59" },
+            { number: 82, symbol: "Pb", name: "Lead", category: "post-transition", mass: "207.2" },
+            { number: 92, symbol: "U", name: "Uranium", category: "actinide", mass: "238.03" }
+        ];
+
+        // Thông tin chi tiết về các nguyên tố
+        const elementDetailsData = {
+            "H": "Hydrogen là nguyên tố đầu tiên trong bảng tuần hoàn, là nguyên tố nhẹ nhất và phổ biến nhất trong vũ trụ. Ở điều kiện thường, hydro là một chất khí không màu, không mùi, dễ cháy.",
+            "He": "Helium là một khí hiếm, không màu, không mùi, không vị, không độc và ít phản ứng hóa học nhất. Nó có điểm sôi thấp nhất trong tất cả các nguyên tố.",
+            "Li": "Lithium là kim loại kiềm nhẹ nhất, có màu trắng bạc và rất hoạt động. Nó được sử dụng trong pin lithium-ion cho các thiết bị điện tử di động.",
+            "C": "Carbon là nguyên tố cơ bản của sự sống, có khả năng tạo thành hàng triệu hợp chất khác nhau. Các dạng thù hình của carbon bao gồm kim cương, than chì và graphene.",
+            "O": "Oxy là nguyên tố phổ biến thứ ba trong vũ trụ và chiếm khoảng 21% thể tích không khí Trái đất. Nó rất cần thiết cho quá trình hô hấp của hầu hết các sinh vật sống.",
+            "Fe": "Sắt là kim loại phổ biến nhất trên Trái đất và là thành phần chính của lõi Trái đất. Nó được sử dụng rộng rãi trong sản xuất thép và nhiều ứng dụng công nghiệp.",
+            "Au": "Vàng là kim loại quý, có tính dẻo cao, dẫn điện tốt và không bị ảnh hưởng bởi không khí hay hầu hết các chất ăn mòn. Nó được sử dụng làm đồ trang sức và trong nhiều ứng dụng điện tử.",
+            "Cu": "Đồng là kim loại có tính dẫn điện và dẫn nhiệt tốt, được sử dụng rộng rãi trong ngành điện, xây dựng và sản xuất đồ gia dụng."
+        };
+
+        // Tạo bảng tuần hoàn
+        function createPeriodicTable() {
+            const periodicTable = document.getElementById('periodicTable');
+            periodicTable.innerHTML = '';
+
+            // Tạo các ô trống cho bố cục bảng tuần hoàn
+            for (let i = 0; i < 72; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'element empty';
+                cell.textContent = "";
+                periodicTable.appendChild(cell);
+            }
+
+            // Thêm các nguyên tố vào vị trí tương ứng
+            elements.forEach(element => {
+                // Tính vị trí trong grid (đơn giản hóa)
+                let position = element.number;
+
+                // Điều chỉnh cho các nguyên tố có số hiệu cao
+                if (element.number > 18) position = element.number + 14;
+                if (element.number > 36) position = element.number + 28;
+                if (element.number > 54) position = element.number + 42;
+                if (element.number > 86) position = element.number + 56;
+
+                // Tạo phần tử
+                const elementDiv = document.createElement('div');
+                elementDiv.className = `element ${element.category}`;
+                elementDiv.innerHTML = `
+                    <div class="element-number">${element.number}</div>
+                    <div class="element-symbol">${element.symbol}</div>
+                    <div class="element-name">${element.name}</div>
+                `;
+
+                // Thêm sự kiện click
+                elementDiv.addEventListener('click', () => showElementDetails(element));
+
+                // Thay thế ô trống tại vị trí tương ứng
+                if (position <= periodicTable.children.length) {
+                    periodicTable.replaceChild(elementDiv, periodicTable.children[position-1]);
+                } else {
+                    periodicTable.appendChild(elementDiv);
+                }
+            });
+        }
+
+        // Hiển thị thông tin chi tiết về nguyên tố
+        function showElementDetails(element) {
+            const elementName = document.getElementById('elementName');
+            const elementInfo = document.getElementById('elementInfo');
+
+            elementName.textContent = `${element.name} (${element.symbol}) - Số hiệu nguyên tử: ${element.number}`;
+
+            if (elementDetailsData[element.symbol]) {
+                elementInfo.textContent = elementDetailsData[element.symbol];
+            } else {
+                elementInfo.textContent = `${element.name} là một nguyên tố hóa học với ký hiệu ${element.symbol} và số hiệu nguyên tử ${element.number}. Khối lượng nguyên tử: ${element.mass} u.`;
+            }
+
+            // Thêm hiệu ứng cho tất cả các nguyên tố
+            document.querySelectorAll('.element').forEach(el => {
+                el.style.opacity = '0.7';
+                el.style.transform = 'scale(0.95)';
+            });
+
+            // Làm nổi bật nguyên tố được chọn
+            document.querySelectorAll('.element').forEach(el => {
+                if (el.querySelector('.element-symbol') && el.querySelector('.element-symbol').textContent === element.symbol) {
+                    el.style.opacity = '1';
+                    el.style.transform = 'scale(1.05)';
+                    el.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.2)';
+                }
+            });
+        }
+
+        // Xử lý sự kiện cho các nút
+        document.getElementById('loginBtn').addEventListener('click', function() {
+            alert('Chức năng đăng nhập đang được phát triển. Vui lòng quay lại sau!');
+        });
+
+        document.getElementById('signupBtn').addEventListener('click', function() {
+            alert('Chức năng đăng ký tài khoản đang được phát triển. Vui lòng quay lại sau!');
+        });
+
+        document.getElementById('startLearningBtn').addEventListener('click', function() {
+            alert('Bắt đầu học tập! Chức năng đang được phát triển.');
+        });
+
+        document.getElementById('virtualLabBtn').addEventListener('click', function() {
+            alert('Khám phá phòng thí nghiệm ảo! Chức năng đang được phát triển.');
+        });
+
+        // Khởi tạo bảng tuần hoàn khi trang được tải
+        document.addEventListener('DOMContentLoaded', createPeriodicTable);
+    </script>
+</body>
+</html>
